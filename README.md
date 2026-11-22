@@ -1,7 +1,30 @@
-# ProgBot
-A Python bot made to help with NetBattlers, a tabletop roleplaying game inspired by MegaMan Battle Network, made by Will Uhl.
+# Porybot
 
-To add ProgBot to your server, click [this link](https://discordapp.com/oauth2/authorize?client_id=572878200397627412&scope=bot&permissions=0)! 
+This is a dice roller bot meant as an aid for the TTRPG Pokeymanz. Eventually, I'd like to add other features to it, outlined in the TODO. But because I am very much an amateur, please
+expect this to be updated slow, and for there to be a number of bugs. I'm still learning!
+
+This was forked from the Open Source TTRPG aid Progbot, at the repository <https://github.com/gskbladez/PROGBOT_CODE_DUMP>. Many thanks to their developers, with a special thanks to
+TG, who patiently explained parts of the code I didn't understand and sat on call with me while I suffered.
+
+# Intro
+Hi my name is Tia, I go by MewTia online. This is my very first Discord bot so please be nice :)
+
+# TODO List
+- Change the dice math so that it works off of Pokeymanz rules
+  - Two dice, of differing size 
+  - Dice explode by default
+  - Maybe a success threshold? 4 by default?
+- Take out the Netbattlers-specific calls, like chips and NPCs
+- Add an Edges call, that looks up an Edge for you and pastes the description in the chat
+- Add a Hinderances call, that looks up a Hinderance for you and pastes the description in the chat
+  - Maybe have it post the truncated version from the sheets by default, and a "full" version that can be queried?
+- Type Weakness/Super Effective lookup!!
+  - Query a type, it posts what the type is super effective against and by
+
+# Instructions from Progbot
+Since this is a port of an open source discord bot, I've preserved their instructions for forking the bot here - everything is exactly the same as their instructions, just replacing
+'Progbot' with 'Porybot'. Note that for me, the dependencies.txt was out of date and I needed to install them manually - you may have to do the same. Also pip is a python command if
+you didn't know that like I didn't. You need to install python, <em>then</em> run `pip install`. Thanks, TG.
 
 ### Dependencies
 - `discord.py` (2.3+)
@@ -11,24 +34,24 @@ To add ProgBot to your server, click [this link](https://discordapp.com/oauth2/a
 - `python-dotenv` (1.0+)
 - `requests` (2.28+)
 
-Run `pip install -r ./dependencies.txt` in the PROGBOT_CODE_DUMP folder to automatically install!
+Run `pip install -r ./dependencies.txt` in the PORYBOT_CODE_DUMP folder to automatically install!
 
 ### Bot Permissions
 - applications.commands
 - bot
 
 ### How to Setup a Local Instance
-1. Clone or fork ProgBot, downloading the files.
+1. Clone or fork PoryBot, downloading the files.
 2. Download [Python](https://www.python.org/downloads/) 3.6+ onto your system and set it up.
 3. Add the Python directory with the executable to PATH environment variable
    - [Windows Guide](https://www.educative.io/edpresso/how-to-add-python-to-path-variable-in-windows), [Mac Guide](https://www.educative.io/edpresso/how-to-add-python-to-the-path-variable-in-mac)
    - Otherwise, you will have to substitute the executable filepath in place of `python` calls.
-4. In Command Line, change directory to location of ProgBot Code Dump with: `cd [filepath_to_progbot]`
+4. In Command Line, change directory to location of PoryBot Code Dump with: `cd [filepath_to_PoryBot]`
 5. In Command Line, install all dependencies using pip: `python -m pip install -r dependencies.txt`. 
     - You may need additional flags. If so, try `python -3 -m pip install -Iv [package]==[version]`
 6. Go to the [Discord Developer Portal](https://discordapp.com/developers/applications/) and generate a bot token
      - [Link to Guide](https://www.writebots.com/discord-bot-token/)
-7. Create a new file called `.env` in the ProgBot code repository, and add the text below:
+7. Create a new file called `.env` in the PoryBot code repository, and add the text below:
     ``` bash
     # env
     DISCORD_TOKEN=[PASTE TOKEN HERE, REPLACING BRACKETS AS WELL]

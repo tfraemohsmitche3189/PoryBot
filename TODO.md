@@ -1,4 +1,23 @@
+# Intro
+Hi my name is Tia, I go by MewTia online. This is my very first Discord bot so please be nice :)
+
+This is a dice roller bot meant as an aid for the TTRPG Pokeymanz. Eventually, I'd like to add other features to it, outlined in the TODO. But because I am very much an amateur, please
+expect this to be updated slow, and for there to be a number of bugs. I'm still learning!
+
+This was forked from the Open Source TTRPG aid Progbot, at the repository <https://github.com/gskbladez/PROGBOT_CODE_DUMP>. Many thanks to their developers, with a special thanks to
+TG, who patiently explained parts of the code I didn't understand and sat on call with me while I suffered.
+
 # TODO List
+- Change the dice math so that it works off of Pokeymanz rules
+  - Two dice, of differing size 
+  - Dice explode by default
+  - Maybe a success threshold? 4 by default?
+- Take out the Netbattlers-specific calls, like chips and NPCs
+- Add an Edges call, that looks up an Edge for you and pastes the description in the chat
+- Add a Hinderances call, that looks up a Hinderance for you and pastes the description in the chat
+  - Maybe have it post the truncated version from the sheets by default, and a "full" version that can be queried?
+- Type Weakness/Super Effective lookup!!
+  - Query a type, it posts what the type is super effective against and by
 
 ### Known Bugs
 - Progbot can't handle decimals at all
@@ -9,32 +28,16 @@
   - `[iza]` being lazy, and just adding a CHAR_LIMIT/REROLL check to the roll commands. Throws an error if that limit is exceeded.
 
 ### Improvements
-- Improve README ([ROBOT_IS_YOU](https://github.com/RocketRace/robot-is-you) seems to be a good example)
-- `>rule` command
-- Add MegaCheer as query
-- Migrate userlevels.txt and restrict/unrestrict/user permissions to .json
-- Update OmegaVirus vs MegaVirus color
-- `>repo` could use some improved fuzzy search cases (i.e. not freaking out over commas)
-- Add emojis to commands
-- tape on like 4 or 5 more flashlights for the spotlight command
 
 ### New Features
-- Add City, Villian random rollers (add to adventure alongside fight? improv?)
-- query and similar commands really should have some simple stuff like boolean joins.
-- Chip or queries: simple+guard, support+guard
-- Random weather (and other?) rollers
-- reset RNG seed?
 
 ### Potential Ideas
-- Add NaviChip creation rules
-- Shop ideas for new GMs?
-- Training GPT-2 on how to add a man with a gun to any scene
+- Maybe an initative system based on Stoplight, with players rolling their tactics and it automatically sorting by initative?
+  - CAN the spotlight system be sorted like that? Research needed
+  - Called Action system possible? Would have to justify why you'd need the bot for it, else it's just easier to type the damn thing in chat
+	- Then again, ProgBot has the '???' chip purely for hype and aura so like live your dreams ig
+- Pokemon lookup HARD maybe. Big commitment if I can't pull it off the google sheets lookup that's already in place
+  - Ditto with stuff like items and move lookup
+
 
 ### Notes
-* We may want to reconsider notion-py when it's built less like a walking security hole with its token requirements.
-  I tried my best to figure out how the hell to run it in an anonymous session so that we didn't need to reconstruct
-  the data structure by hand, but it fought me at every corner.
-* My reasoning for this is that while the XHR structure might be the same now, there's no guarantee it will be later, especially when there's the looming idea of that private API beta going public.  There's already a recorded instance of this breaking in the past with unofficial APIs.
-* And if there's any more evidence needed that Zone was right.. well, I found out just a few hours ago that the `token_v2` property could _break_ if you just decided to sign in and out to another account, entirely. That's not acceptable for our use case in any circumstance. -Wartorn
-  * motherfuck - Wartorn
-  * investigate api versioning in notion api after i fly back home - Wartorn

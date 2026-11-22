@@ -1,5 +1,8 @@
 .env
 .idea
+.jfm
+.vsidx
+.vs
 __pycache__
 .vscode
 .venv
