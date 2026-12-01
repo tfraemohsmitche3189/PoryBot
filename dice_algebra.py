@@ -105,6 +105,9 @@ class MathOp(BaseBox):
     def eval(self):
         return self.solution
 
+# This is where the magic happens
+# Takes the given XdY, and splits into single bits 'X' 'D' and 'Y', where X is number of dice
+# and Y is the size of the dice.
 class DiceOp(BaseBox):
     def __init__(self, left, right):
         self.left = copy.deepcopy(left)
@@ -225,6 +228,8 @@ def expression_number(p):
 def expression_parens(p):
     return ParensOp(p[1])
 
+# D is in the middle (1), left is position 0 and right is position 2
+# Returns left(number of dice to roll) and right (size of dice)
 @pg.production('expression : expression ROLL expression')
 def expression_diceop(p):
     left = p[0]

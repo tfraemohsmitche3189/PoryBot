@@ -21,6 +21,10 @@ parser = dice_algebra.parser
 lexer = dice_algebra.lexer
 last_entropy = None
 
+# This is the function that handles the shortcuts - things like "3E" or "6H", where the number is 
+# the number of d6s and the letter refers to Easy, Medium, or Hard.
+# When called, it returns a string that is in the standard roll function. For example, 3E
+# is converted into 3d6>3.
 def get_roll_from_macro(diff, dicenum, diceexp):
     roll_difficulty = roll_difficulty_dict[diff.upper()]
     roll_dicenum = int(dicenum)
@@ -32,7 +36,8 @@ def get_roll_from_macro(diff, dicenum, diceexp):
 
     return f"{roll_dicenum}d6{roll_exp}>{roll_difficulty}"
 
-
+# This function involves using RegEx to parse the roll. Unfortunately I am but a baby deer and
+# RegEx looks terrifying so I am replacing this with a much simpler (read: less complex) code.
 def roll_master(roll_line, format_limit=FORMAT_LIMIT):
     retcode = 0
     # subs out the macros, also supporting explosions for macros
@@ -48,18 +53,21 @@ def roll_master(roll_line, format_limit=FORMAT_LIMIT):
     roll_is_underflow = False
     roll_results = parser.parse(lexer.lex(zero_formatted_roll))
 
+# This is a catch to make sure someone isn't rolling a roll so fancy Progbot can't handle it
     if hasattr(roll_results, "modifications"):
         if (len(roll_results.modifications) == 2):
             if len(re.findall(r"(\*|\_|~)+", roll_results.modifications[1][1])) > (format_limit * 2):
                 raise dice_algebra.OutOfDiceBounds("Too many formatting elements! (Yes this is a weird error.)\n(Basically your roll is too fancy.)\n(Try not using `>`/`<` operators, or lowering the number of dice!)");
-        if sum(roll_results.results) == 0:
+    # This is Underflow stuff, I won't need it for Pokeymanz
+        """if sum(roll_results.results) == 0:
             results_bare_str = roll_results.modifications[0][1]
             num_ones = len(re.findall(r'(\D*1\D*)', results_bare_str))
-            retcode = IS_UNDERFLOW if num_ones >= 3 else 0
-        else:
+            retcode = IS_UNDERFLOW if num_ones >= 3 else 0"""
+    # This is The Devil stuff, I won't need it for Pokeymanz
+        """else:
             results_bare_str = roll_results.modifications[0][1]
             num_six = len(re.findall(r'(\D*6\D*)', results_bare_str))
-            retcode = IS_DEVILISH if num_six == 3 else 0
+            retcode = IS_DEVILISH if num_six == 3 else 0"""
 
     return roll_results, retcode
 
