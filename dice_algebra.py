@@ -10,6 +10,7 @@ DICE_NUM_LIMIT = 1000
 EXPLODE_CAP = 100
 lg = LexerGenerator()
 
+# These are used for formatting the roll commands
 EXPLODE_TOKEN = r"\!"
 REROLL_TOKEN = r"r"
 SUCCESS_TOKEN = r"\>"
