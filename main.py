@@ -71,7 +71,8 @@ async def list_commands(interaction: discord.Interaction):
 
 
 @bot.tree.command(name='bugreport', description=commands_dict['bugreport'])
-async def bugreport(interaction: discord.Interaction, message: str):
+# Tia: I'm pretty sure that discord.Interaction is basically input command but getting that input from Discord
+async def bugreport(interaction: discord.Interaction, message: str): 
     channelid = interaction.channel
     progbot_bugreport_channel = bot.get_channel(settings.bugreport_channel_id)
     message_author = interaction.user
