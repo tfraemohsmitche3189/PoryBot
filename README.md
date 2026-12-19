@@ -11,8 +11,8 @@ Hi my name is Tia, I go by MewTia online. This is my very first Discord bot so p
 
 # TODO List
 - Change the dice math so that it works off of Pokeymanz rules
-  - Two dice, of differing size 
-  - Dice explode by default
+  - Two dice, of differing size (DONE)
+  - Dice explode by default (Half done - dice "explode" by default but don't do so correctly)
   - Maybe a success threshold? 4 by default?
 - Take out the Netbattlers-specific calls, like chips and NPCs
 - Add an Edges call, that looks up an Edge for you and pastes the description in the chat
