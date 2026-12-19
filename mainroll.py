@@ -5,6 +5,7 @@ import settings
 import re
 import dice_algebra
 import rply
+import random
 from maincommon import bot, commands_dict, errlog
 
 REROLL_DICE_SIZE_THRESHOLD = 1000000000
@@ -21,7 +22,12 @@ parser = dice_algebra.parser
 lexer = dice_algebra.lexer
 last_entropy = None
 
-def get_roll_from_macro(diff, dicenum, diceexp):
+# This is the function that handles the shortcuts - things like "3E" or "6H", where the number is 
+# the number of d6s and the letter refers to Easy, Medium, or Hard.
+# When called, it returns a string that is in the standard roll function. For example, 3E
+# is converted into 3d6>3.
+# This is dummied out until I decide how to work with macros for Pokeymanz, which needs it less - 12-14-26
+"""def get_roll_from_macro(diff, dicenum, diceexp):
     roll_difficulty = roll_difficulty_dict[diff.upper()]
     roll_dicenum = int(dicenum)
     roll_exp = diceexp
@@ -30,10 +36,12 @@ def get_roll_from_macro(diff, dicenum, diceexp):
     if diceexp is None: 
         roll_exp = ""
 
-    return f"{roll_dicenum}d6{roll_exp}>{roll_difficulty}"
+    return f"{roll_dicenum}d6{roll_exp}>{roll_difficulty}"""
 
-
-def roll_master(roll_line, format_limit=FORMAT_LIMIT):
+# This function involves using RegEx to parse the roll. Unfortunately I am but a baby deer and
+# RegEx looks terrifying so I am replacing this with a much simpler (read: less complex) code.
+# I will delete this when the new rolling is implemented - 11/30/26
+"""def roll_master(roll_line, format_limit=FORMAT_LIMIT):
     retcode = 0
     # subs out the macros, also supporting explosions for macros
     macro_regex = r"\$?(E|N|H)(\d+)(\!)?"
@@ -48,20 +56,50 @@ def roll_master(roll_line, format_limit=FORMAT_LIMIT):
     roll_is_underflow = False
     roll_results = parser.parse(lexer.lex(zero_formatted_roll))
 
+# This is a catch to make sure someone isn't rolling a roll so fancy Progbot can't handle it
     if hasattr(roll_results, "modifications"):
         if (len(roll_results.modifications) == 2):
             if len(re.findall(r"(\*|\_|~)+", roll_results.modifications[1][1])) > (format_limit * 2):
                 raise dice_algebra.OutOfDiceBounds("Too many formatting elements! (Yes this is a weird error.)\n(Basically your roll is too fancy.)\n(Try not using `>`/`<` operators, or lowering the number of dice!)");
+    # This is Underflow stuff, I won't need it for Pokeymanz
         if sum(roll_results.results) == 0:
             results_bare_str = roll_results.modifications[0][1]
             num_ones = len(re.findall(r'(\D*1\D*)', results_bare_str))
             retcode = IS_UNDERFLOW if num_ones >= 3 else 0
+    # This is The Devil stuff, I won't need it for Pokeymanz
         else:
             results_bare_str = roll_results.modifications[0][1]
             num_six = len(re.findall(r'(\D*6\D*)', results_bare_str))
             retcode = IS_DEVILISH if num_six == 3 else 0
 
-    return roll_results, retcode
+    return roll_results, retcode"""
+
+# This is a dice roll function that just takes two ints as dice sizes, plus a boolean
+# that indicates if the dice will explode or not.
+# It's written as a range to possibly futureproof for an expansion where more than 2 dice are rolled at once.
+def diceRoll(firstDie, secondDie = 0, explosion = True):
+    explosionList = []
+    for i in range(2): # This can NOT be the best way to handle this but uhhhhh
+        if i == 1:            
+            if explosion:
+                dice_algebra.explode(firstDie)
+            else:
+                firstResult = random.randint(1, firstDie)
+        if secondDie == 0:
+           continue
+        elif i ==2:
+            explosionCount = 1 # There's probably a more graceful way to do this than just resetting the count but eh
+            while True:
+                secondResult = random.randint(1, secondDie)
+                if secondResult == secondDie * explosionCount:
+                    explosionCount += 1
+                    explosionList.append(secondResult) # I think this means on the unlikely chance that both dice explode they'll be in the same list. 
+                                                       # I should figure out how to avoid that. Later.
+                    secondResult += secondResult
+                else:
+                    break
+    return(firstResult, secondResult, explosionList)
+
 
 
 def format_hits_roll(roll_result):
@@ -180,4 +218,3 @@ async def entropy(interaction: discord.Interaction):
         return await interaction.response.send_message(content="Orb did not respond... ask again later!", ephemeral=True)
     except Exception as e:
         return await interaction.response.send_message(content="Orb was cracked... You should let the devs know!", ephemeral=True)
-    
